@@ -1,16 +1,39 @@
-# React + Vite
+# Client Risk Summarizer: UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![Screenshot of the Client Risk Summarizer UI](docs/screenshot.png)
 
-Currently, two official plugins are available:
+React (Vite) frontend for the [Client Risk Summarizer API](https://github.com/Gungun123405/risk-summarizer). Paste a news article to get its category, a confidence score, a two-sentence risk-focused summary, and extracted entities (organizations, money, percentages, dates).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Category and confidence display, with a notice when the classifier is unsure
+- Specific messages for blank input, an unreachable server, and a failing summarization service
+- 20,000-character limit with a live counter, matching the API
+- API address configurable through an environment variable
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run locally
 
-## Expanding the ESLint configuration
+1. Start the backend (see its README). It listens on `http://127.0.0.1:8000`.
+2. In this folder:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+cp .env.example .env     # Windows PowerShell: Copy-Item .env.example .env
+npm run dev
+```
+
+Open the address Vite prints (usually `http://localhost:5173`).
+
+## Configuration
+
+`VITE_API_URL` sets the API address (default `http://127.0.0.1:8000`). If the UI runs on a different origin, add that origin to the backend's `ALLOWED_ORIGINS` setting.
+
+## Build
+
+```bash
+npm run build
+```
+
+## Tech
+
+React, Vite, and plain `fetch`. The model, prompts, and entity extraction live in the [backend](https://github.com/Gungun123405/risk-summarizer).
